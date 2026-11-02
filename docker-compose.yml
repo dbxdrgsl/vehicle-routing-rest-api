@@ -1,0 +1,18 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: vros_lab4
+      POSTGRES_USER: vros
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-vros}
+    ports:
+      - "127.0.0.1:5434:5432"
+    volumes:
+      - vros_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vros -d vros_lab4"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+volumes:
+  vros_pgdata:
